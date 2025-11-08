@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des produits{% endblock %}
+
+{% block body %}
+
+<h1>Liste des produits</h1>
+
+<form method="get" action="{{ path('product_index') }}">
+    <label>Catégorie : 
+        <input type="text" name="category" value="{{ filters.category|default('') }}">
+    </label>
+    <label>Prix minimum : 
+        <input type="number" name="min_price" value="{{ filters.min_price|default('') }}">
+    </label>
+    <button type="submit">Filtrer</button>
+</form>
+
+{% if errors is defined and errors|length > 0 %}
+    <ul>
+        {% for err in errors %}
+            <li>{{ err }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+
+{% if products is defined and products|length > 0 %}
+    <ul>
+        {% for p in products %}
+            <li>{{ p.name }} - {{ p.category }} - {{ p.price }}</li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>Aucun produit trouvé</p>
+{% endif %}
+
+<footer>
+    <p class="text-center text-muted">© 2025 - Version principale</p>
+    <p class="text-center text-muted">© 2025 - Mon Filtre</p>
+    <p class="text-center text-muted">© 2025 - Mon Filtre Produit - Modif Test</p>
+</footer>
+
+{% endblock %}
